@@ -1,0 +1,16 @@
+version: "3.8"
+
+services:
+  localstack:
+    container_name: localstack_delivery
+    image: localstack/localstack:latest
+    ports:
+      - "127.0.0.1:4566:4566"            # Porta padrão para os serviços da AWS local
+      - "127.0.0.1:4510-4559:4510-4559"  # Portas de comunicação interna
+    environment:
+      - SERVICES=lambda,stepfunctions     # Ativa apenas o que vamos usar
+      - DEBUG=1
+      - AWS_DEFAULT_REGION=us-east-1
+    volumes:
+      - "./.localstack:/var/lib/localstack"
+      - "/var/run/docker.sock:/var/run/docker.sock" # Permite que o LocalStack rode as Lambdas em containers
