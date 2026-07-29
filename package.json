@@ -1,0 +1,10 @@
+{
+  "name": "delivery-simulator",
+  "version": "1.0.0",
+  "description": "Simulador de Delivery com Step Functions Local",
+  "scripts": {
+    "infra:up": "docker-compose up -d",
+    "infra:down": "docker-compose down",
+    "deploy": "bash scripts/deploy-local.sh"
+  }
+}
